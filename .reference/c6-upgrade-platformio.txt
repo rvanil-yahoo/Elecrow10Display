@@ -1,0 +1,173 @@
+CrowPanel Advance ESP32-P4 Display
+Firmware Upgrade Guide
+Compile and flash using the PlatformIO plugin on VS Code.
+This tutorial will guide you through the firmware upgrade operation of the
+CrowPanel Advance ESP32-P4 HMI development board. The main steps include:
+installing the VS Code development environment, installing the PlatformIO plugin,
+installing Git and cloning the project code, and finally compiling and flashing the
+firmware to the device through PlatformIO to realize the synchronous firmware
+upgrade of the ESP32-C6 chip and ESP32-P4 chip.
+1. Download and Install VS Code
+VS Code (Visual Studio Code) is a lightweight code editor developed by Microsoft,
+supporting multiple programming languages and plugin extensions. It is the
+recommended host tool for the PlatformIO development environment. Please follow
+the steps below to download and install it.
+https://code.visualstudio.com/thank-you?dv=win64user
+
+VS Code Installation
+(1) First, download Visual Studio Code from https://code.visualstudio.com/. Select
+the version compatible with your computer's operating system and download it.
+(2) Double-click to install the Visual Studio Code software, then use the default
+settings for the entire installation process.
+Check the box and click "Next". The following screenshot is an example of the
+installation process:
+
+Select the installation path.
+
+
+Click "Finish" after the installation is complete. If "Launch Visual Studio Code" is
+checked, VS Code will start automatically.
+
+Open VS Code and install the PlatformIO IDE plugin.
+PlatformIO is a cross-platform development environment designed specifically for
+embedded development, supporting various microcontrollers such as ESP32. Please
+follow the steps below to install it:
+(1) Open VS Code and click the "Extensions" icon in the left activity bar.
+(2) Enter "PlatformIO IDE" in the search box and find the corresponding plugin, as
+shown in the figure below:
+
+
+(3) Click "Install" to install. After the PlatformIO IDE plugin is downloaded, it will
+automatically update the development environment. Please wait patiently (usually a
+few minutes, depending on network speed). After the installation is complete, the
+PlatformIO ant icon will appear in the status bar at the bottom of VS Code, indicating
+successful installation.
+Note: The installation process requires an internet connection. Please ensure the
+network is stable. If the installation speed is slow, you can try using a network
+proxy or retry after a while. If prompted to reload (Reload Required) after
+installation, click "Reload Now" to restart VS Code to complete activation.
+
+
+2. Download and Install Git
+Git is a distributed version control system used to download project source code
+from GitHub. Please visit the following link to download the Git for Windows
+installation package:
+https://git-scm.com/install/windows
+Select the version corresponding to your computer's operating system for installation;
+here we select Windows/x64. After the download is complete, double-click the
+installation package to start the installation wizard, as shown in the figure below:
+
+
+Open the downloaded Git installation file and click "Next". Keep the default options
+on each page during the installation process, and continue clicking "Next" until the
+installation is complete, as shown in the figure below:
+
+
+Keep the default options and continue clicking "Next";
+
+
+Until the installation is successful, as shown in the figure below, finally click "Finish"
+to complete the installation.
+
+Verify installation: Open the Command Prompt (press Win+R, enter cmd and press
+Enter), and enter the following command:
+git --version
+If the Git version number is displayed (e.g., git version 2.x.x), the installation is
+successful.
+
+
+After successful installation, right-click in the blank space of any folder, and you will
+see two options: "Open Git GUI here" and "Open Git Bash here", indicating that Git
+has been correctly integrated into the system right-click menu, as shown in the figure
+below:
+
+
+3. Download Project Files Using Git Commands
+The project source code is hosted on GitHub and needs to be cloned to the local
+computer using Git tools. The specific steps are as follows:
+(1) Right-click in the blank space of the folder where you want to store the project
+(e.g., desktop or root directory of drive D) and select "Open Git Bash here" to open
+the Git Bash command line terminal.
+(2) Use the Git clone command to download the files. The following screenshot
+shows the process of executing the clone command in Git Bash:
+git clone https://github.com/mverch67/crowpanel-advanced-p4-c6-upgrade
+Enter the following clone command in the Git Bash terminal and press Enter to
+execute:
+
+
+The content of the downloaded project folder is shown in the figure below. The
+folder contains the source code files and configuration files required for the
+PlatformIO project.
+
+
+4.Open the Project in VS Code and Compile/Flash
+Right-click on the downloaded project folder and select "Open with Code", or directly
+drag the project folder into the opened VS Code window.
+After opening the project folder in VS Code, PlatformIO will automatically recognize
+the project configuration and start loading the development environment (including
+toolchain, dependent libraries, etc.). Please wait patiently. The status bar at the
+bottom of VS Code will display the loading progress. After loading is complete, you
+can proceed to the next step, as shown in the figure below:
+
+
+
+5. Select the Corresponding Device Model and Serial
+Port
+Before flashing the firmware, you need to select the correct device model and serial
+port to ensure that the program can be correctly flashed to the target board.
+Device selection for compilation environment: In this example, an ESP32-P4 5.0-inch
+board is used to flash the firmware. (Device selection for compilation environment:
+choose between 5-inch and 7-inch, 9-inch, 10.1-inch screens)
+Click "Default (crowpanel-advanced-p4-c6-upgrade)" in the status bar at the bottom
+of VS Code to switch the device environment, and select the configuration
+corresponding to your hardware size, as shown in the figure below:
+
+Connect the UART interface (marked with UART) of the board to the USB interface of
+the computer using a USB-C data cable. Note: A USB-C cable that supports data
+transmission must be used. After connection, the computer will automatically install
+the driver program. The correct wiring method is shown in the figure below:
+
+
+Serial port selection: After connecting the USB-C cable, click the serial port selection
+area in the status bar at the bottom of VS Code (displaying "Auto" or the last selected
+serial port), and select the serial port corresponding to the board from the pop-up
+list (usually COM3, COM4, etc. on Windows. If there are multiple serial ports, you can
+plug and unplug the USB cable to determine which one is the target serial port), as
+shown in the figure below:
+
+
+6. Compile and Upload the Firmware
+Click the "→" (Upload) button in the status bar at the bottom of VS Code. PlatformIO
+will automatically complete the following operations:
+• Compile the source code to generate firmware (.bin file)
+• Flash the firmware to the ESP32-P4 chip through the selected serial port
+During the flashing process, the terminal panel at the bottom of VS Code will display
+real-time progress information. The operation interface for executing the upload is
+shown in the figure below:
+Note: Clicking the "→" (Upload) button will first compile and then upload.
+
+
+After successful flashing, the Status in the terminal panel will display "SUCCESS",
+indicating that the firmware has been successfully written to the device, as shown in
+the figure below:
+Note: If the compilation fails after switching the board, click the Clean button to
+clean up, then try compiling again.
+
+
+
+7. View Serial Monitor Print Information
+After the flashing is complete, click the serial monitor icon (plug icon) in the status
+bar at the bottom of VS Code, or press the shortcut key to open the serial monitor
+and view the print information output by the device.
+The print information in the serial monitor will display the GPIO pin number and the
+ESP32-C6 firmware upgrade version information. If you see "OTA upgrade success" or
+a similar success prompt, it indicates that the firmware of the ESP32-C6 chip has
+been upgraded synchronously, as shown in the figure below:
+
+
+Upgraded version: The current P4 host detects that the C6 slave firmware version is
+already v2.12.3
+The firmware to be flashed locally is exactly the same as the existing version of the
+slave
+The system determines that OTA upgrade is not needed and directly terminates the
+flashing process (HALTED).
