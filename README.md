@@ -90,6 +90,8 @@ The enclosure includes:
 - Screw-on enclosed weight box with 28 locations for 19 x 17 x 3 mm adhesive
   wheel weights
 
+
+
 See [`enclosure/README.md`](enclosure/README.md) for dimensions, assembly,
 printing guidance, and weight-box instructions. OpenSCAD previews are included
 for the front, rear, stand, tilt plate, weight box, and assembled frame.
